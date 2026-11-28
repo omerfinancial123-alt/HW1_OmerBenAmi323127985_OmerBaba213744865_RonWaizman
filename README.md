@@ -1,10 +1,10 @@
-# מערכת לניהול הודעות – מטלה 1, Java מונחה עצמים
+# Message Management System – HW1, Object-Oriented Java
 
-מגישים: עומר בן עמי, עומר באבא, רון ויצמן
+Authors: Omer Ben Ami, Omer Baba, Ron Waizman
 
-התוכנית מנהלת אוסף של הודעות מכמה סוגים: הודעות לוח, דוא"ל ו-WhatsApp. היא מדגימה עקרונות של תכנות מונחה עצמים: ירושה, מחלקה אבסטרקטית, ממשק, פולימורפיזם, enum וחריגות (Exceptions) מותאמות אישית.
+A console program that manages a collection of messages of several kinds: board messages, emails and WhatsApp messages. It demonstrates core object-oriented concepts: inheritance, an abstract class, an interface, polymorphism, an enum and custom exceptions.
 
-## מבנה המחלקות
+## Class structure
 
 ```
 Message (abstract)
@@ -13,37 +13,37 @@ Message (abstract)
 └── WhatsAppMessage implements IDigital
 ```
 
-| קובץ | תיאור |
-|------|--------|
-| `Message` | מחלקת בסיס אבסטרקטית. השדות שלה: שולח, תוכן, תאריך שליחה וסימון ספאם. יש בה את `find` (חיפוש מילים בתוכן), את `isLong` (תוכן ארוך מ-300 תווים) ואת המתודה האבסטרקטית `generatePreview`. |
-| `BoardMessage` | הודעת לוח עם עדיפות (`PriorityType`). המתודה `markAsUrgent` מסמנת אותה כדחופה. |
-| `EmailMessage` | הודעת דוא"ל עם נושא ורשימת קבצים מצורפים. אפשר להוסיף ולהסיר קבצים מצורפים. |
-| `WhatsAppMessage` | הודעת WhatsApp שסוג התוכן שלה הוא `text`, `image`, `gif` או `sticker`. |
-| `IDigital` | ממשק להודעות דיגיטליות. המתודה `printCommunicationMethod` מחזירה את שיטת השליחה. |
-| `File` | קובץ מצורף עם שם וסוג. המחלקה מממשת `equals` ו-`hashCode`. |
-| `PriorityType` | enum של עדיפויות: `REGULAR` או `URGENT`. |
-| `AttachmentException` | נזרקת כשמנסים להסיר קובץ מצורף שלא קיים בהודעה. |
-| `InvalidWhatsAppTypeException` | נזרקת כשסוג הודעת WhatsApp לא חוקי. |
+| File | Description |
+|------|-------------|
+| `Message` | Abstract base class. Fields: sender, content, send date and a spam flag. Provides `find` (searches the content for words), `isLong` (content longer than 300 characters) and the abstract method `generatePreview`. |
+| `BoardMessage` | A board message with a priority (`PriorityType`). `markAsUrgent` marks it as urgent. |
+| `EmailMessage` | An email with a subject and a list of attachments. Attachments can be added and removed. |
+| `WhatsAppMessage` | A WhatsApp message whose type is `text`, `image`, `gif` or `sticker`. |
+| `IDigital` | Interface for digital messages. `printCommunicationMethod` returns how the message was sent. |
+| `File` | An attachment with a name and a type. Implements `equals` and `hashCode`. |
+| `PriorityType` | Priority enum: `REGULAR` or `URGENT`. |
+| `AttachmentException` | Thrown when removing an attachment that is not in the email. |
+| `InvalidWhatsAppTypeException` | Thrown when a WhatsApp message type is invalid. |
 
-כל ה-setters בודקים את הקלט וזורקים `IllegalArgumentException` על ערכים לא תקינים, למשל שולח ריק או תוכן ריק.
+All setters validate their input and throw `IllegalArgumentException` on invalid values, such as an empty sender or empty content.
 
-## התפריט הראשי (`Main`)
+## Main menu (`Main`)
 
-בהפעלה המערכת יוצרת שתי הודעות לדוגמה מכל סוג ומציגה את התפריט הזה:
+On startup the program creates two sample messages of each type and shows this menu:
 
-1. הוספת הודעה חדשה (לוח, דוא"ל או WhatsApp)
-2. מחיקת הודעה לפי אינדקס
-3. הדפסת כל ההודעות
-4. ספירת ההודעות שמכילות לפחות אחת מהמילים שהוזנו
-5. הדפסת ההודעות הדיגיטליות בלבד (אלה שמממשות `IDigital`), כולל שיטת השליחה
-6. הדפסת תצוגה מקדימה (preview) של כל ההודעות
-0. יציאה
+1. Add a new message (board, email or WhatsApp)
+2. Delete a message by index
+3. Print all messages
+4. Count the messages that contain at least one of the entered words
+5. Print digital messages only (those implementing `IDigital`), including how they were sent
+6. Print a preview of every message
+0. Exit
 
-## הרצה
+## Running
 
-**ב-Eclipse:** בוחרים File ← Import ← Existing Projects into Workspace, ואז בוחרים את התיקייה `HM1tar1`. אחר כך מריצים את `Main.java`.
+**In Eclipse:** choose File → Import → Existing Projects into Workspace, select the `HM1tar1` folder, then run `Main.java`.
 
-**משורת הפקודה:**
+**From the command line:**
 
 ```bash
 cd HM1tar1
